@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.DashboardController"
+            prefWidth="960" prefHeight="620">
+
+    <VBox spacing="20"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+        <!-- Header -->
+        <VBox spacing="4">
+            <Label text="Cash-Aid Distribution Dashboard"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a237e;"/>
+            <Label text="Real-time key performance indicators and summary metrics"
+                   style="-fx-font-size: 13px; -fx-text-fill: #555555;"/>
+        </VBox>
+
+        <Separator/>
+
+        <!-- KPI Cards Grid -->
+        <FlowPane hgap="20" vgap="20" prefWrapLength="900">
+
+            <!-- Card 1: Total Recipients -->
+            <VBox prefWidth="270" prefHeight="130"
+                  style="-fx-background-color: #e3f2fd; -fx-border-color: #90caf9; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 5, 0, 0, 2);"
+                  spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="TOTAL RECIPIENTS" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1565c0;"/>
+                <Label fx:id="totalRecipientsLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #0d47a1;"/>
+            </VBox>
+
+            <!-- Card 2: Eligible Recipients -->
+            <VBox prefWidth="270" prefHeight="130"
+                  style="-fx-background-color: #e8f5e9; -fx-border-color: #a5d6a7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 5, 0, 0, 2);"
+                  spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="ELIGIBLE RECIPIENTS" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;"/>
+                <Label fx:id="eligibleRecipientsLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1b5e20;"/>
+            </VBox>
+
+            <!-- Card 3: Total Villages -->
+            <VBox prefWidth="270" prefHeight="130"
+                  style="-fx-background-color: #f3e5f5; -fx-border-color: #ce93d8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 5, 0, 0, 2);"
+                  spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="TOTAL VILLAGES" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #7b1fa2;"/>
+                <Label fx:id="totalVillagesLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4a148c;"/>
+            </VBox>
+
+            <!-- Card 4: Total Disbursed -->
+            <VBox prefWidth="270" prefHeight="130"
+                  style="-fx-background-color: #fff8e1; -fx-border-color: #ffe082; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 5, 0, 0, 2);"
+                  spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="TOTAL DISBURSED" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #f57f17;"/>
+                <Label fx:id="totalDisbursedLabel" text="\$0.00" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e65100;"/>
+            </VBox>
+
+            <!-- Card 5: Pending Disbursements -->
+            <VBox prefWidth="270" prefHeight="130"
+                  style="-fx-background-color: #fbe9e7; -fx-border-color: #ffab91; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 5, 0, 0, 2);"
+                  spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="PENDING DISBURSEMENTS" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #d84315;"/>
+                <Label fx:id="pendingDisbursementsLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #bf360c;"/>
+            </VBox>
+
+        </FlowPane>
+
+    </VBox>
+
+</AnchorPane>

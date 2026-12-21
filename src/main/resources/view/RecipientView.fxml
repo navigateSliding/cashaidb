@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.RecipientController"
+            prefWidth="960" prefHeight="620">
+
+    <VBox spacing="12"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+        <!-- ═══════════════  Search Bar  ═══════════════ -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Search:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="searchCategoryCombo" prefWidth="150" promptText="Search by…"/>
+            <TextField fx:id="searchField" promptText="Enter search term…"
+                       prefWidth="300"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- ═══════════════  Table  ═══════════════ -->
+        <TableView fx:id="recipientTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn"         text="ID"          prefWidth="50"/>
+                <TableColumn fx:id="nameColumn"       text="Name"        prefWidth="180"/>
+                <TableColumn fx:id="nationalIdColumn" text="National ID" prefWidth="140"/>
+                <TableColumn fx:id="villageColumn"    text="Village"     prefWidth="160"/>
+                <TableColumn fx:id="eligibleColumn"   text="Eligible"    prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <Separator/>
+
+        <!-- ═══════════════  Form  ═══════════════ -->
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets top="4" right="0" bottom="4" left="0"/></padding>
+
+            <Label text="Name:"        GridPane.columnIndex="0" GridPane.rowIndex="0"
+                   style="-fx-font-weight: bold;"/>
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="2">
+                <TextField fx:id="nameField" prefWidth="200"/>
+                <Label fx:id="nameErrorLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <Label text="National ID:" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                   style="-fx-font-weight: bold;"/>
+            <VBox GridPane.columnIndex="3" GridPane.rowIndex="0" spacing="2">
+                <TextField fx:id="nationalIdField" prefWidth="200"/>
+                <Label fx:id="nationalIdErrorLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <Label text="Village:"     GridPane.columnIndex="0" GridPane.rowIndex="1"
+                   style="-fx-font-weight: bold;"/>
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="2">
+                <ComboBox fx:id="villageCombo" prefWidth="200"/>
+                <Label fx:id="villageErrorLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <Label text="Eligible:"    GridPane.columnIndex="2" GridPane.rowIndex="1"
+                   style="-fx-font-weight: bold;"/>
+            <CheckBox fx:id="eligibleCheck"
+                      GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        </GridPane>
+
+        <!-- ═══════════════  Action Buttons  ═══════════════ -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="addButton"    text="Add"    onAction="#handleAdd"    prefWidth="90"/>
+            <Button fx:id="saveButton"   text="Save"   onAction="#handleSave"   prefWidth="90"/>
+            <Button fx:id="deleteButton" text="Delete" onAction="#handleDelete" prefWidth="90"/>
+            <Button fx:id="clearButton"  text="Clear"  onAction="#handleClear"  prefWidth="90"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

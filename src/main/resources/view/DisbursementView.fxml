@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.DisbursementController"
+            prefWidth="960" prefHeight="620">
+
+    <VBox spacing="10"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+        <!-- ═══════════════  Search Bar  ═══════════════ -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Search:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="searchCategoryCombo" prefWidth="160" promptText="Search by…"/>
+            <TextField fx:id="searchField" promptText="Enter search term…"
+                       prefWidth="320"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- ═══════════════  Disbursement Form  ═══════════════ -->
+        <Label text="Cash-Aid Disbursement Form" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+        <GridPane hgap="12" vgap="10">
+            <Label text="Recipient:"      GridPane.columnIndex="0" GridPane.rowIndex="0"
+                   style="-fx-font-weight: bold;"/>
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="2">
+                <ComboBox fx:id="recipientCombo" prefWidth="250" promptText="Select Eligible Recipient…"/>
+                <Label fx:id="recipientErrorLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <Label text="Amount ($):"     GridPane.columnIndex="2" GridPane.rowIndex="0"
+                   style="-fx-font-weight: bold;"/>
+            <VBox GridPane.columnIndex="3" GridPane.rowIndex="0" spacing="2">
+                <TextField fx:id="amountField" promptText="e.g. 500.00" prefWidth="160"/>
+                <Label fx:id="amountErrorLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <Label text="Disbursed Date:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                   style="-fx-font-weight: bold;"/>
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="2">
+                <DatePicker fx:id="datePicker" prefWidth="250"/>
+                <Label fx:id="dateErrorLabel" style="-fx-text-fill: #d32f2f; -fx-font-size: 11px;"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="addButton"    text="Issue New"      onAction="#handleCreateDisbursement" prefWidth="110"
+                    style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="saveButton"   text="Save (Update)"  onAction="#handleSave"               prefWidth="110"/>
+            <Button fx:id="deleteButton" text="Delete Pending" onAction="#handleDelete"             prefWidth="120"
+                    style="-fx-text-fill: #c62828;"/>
+            <Button fx:id="clearButton"  text="Clear"          onAction="#handleClear"              prefWidth="90"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- ═══════════════  Disbursements Table  ═══════════════ -->
+        <Label text="Disbursement History" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+
+        <TableView fx:id="disbursementTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn"            text="ID"             prefWidth="50"/>
+                <TableColumn fx:id="recipientNameColumn" text="Recipient Name" prefWidth="200"/>
+                <TableColumn fx:id="amountColumn"        text="Amount ($)"    prefWidth="120"/>
+                <TableColumn fx:id="dateColumn"          text="Date"          prefWidth="120"/>
+                <TableColumn fx:id="statusColumn"        text="Status"        prefWidth="120"/>
+                <TableColumn fx:id="actionColumn"        text="Action"        prefWidth="220"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

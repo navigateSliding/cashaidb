@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.RootController"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- ═══════════════════  Menu Bar  ═══════════════════ -->
+    <top>
+        <MenuBar fx:id="menuBar">
+            <Menu text="File">
+                <MenuItem text="Close" fx:id="closeMenuItem"
+                          onAction="#handleClose"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About" fx:id="aboutMenuItem"
+                          onAction="#handleAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <!-- ═══════════════════  Tab Pane  ═══════════════════ -->
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <Tab fx:id="recipientsTab"   text="Recipients"     closable="false"/>
+            <Tab fx:id="villagesTab"     text="Villages"       closable="false"/>
+            <Tab fx:id="disbursementsTab" text="Disbursements" closable="false"/>
+            <Tab fx:id="dashboardTab"    text="Dashboard"      closable="false"/>
+        </TabPane>
+    </center>
+
+</BorderPane>
